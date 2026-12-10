@@ -244,13 +244,12 @@ async function checkAdmin() {
     document.getElementById("dashboard").hidden = true;
     return;
   }
-
-  const { data, error } = await db
-    .from("admin_users")
-    .select("user_id")
-    .eq("user_id", user.id)
-    .maybeSingle();
-
+const { data, error } = await db
+  .from("SOPRANO ADM")
+  .select("identyfikator_użytkownika")
+  .eq("identyfikator_użytkownika", user.id)
+  .maybeSingle();
+   
   if (error || !data) {
     await db.auth.signOut();
     document.getElementById("admin-message").textContent =
