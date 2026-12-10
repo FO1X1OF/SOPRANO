@@ -4,8 +4,8 @@
 ================================== */
 
 // Wklej dane swojego projektu Supabase:
-const SUPABASE_URL = "TUTAJ_WKLEJ_PROJECT_URL";
-const SUPABASE_KEY = "TUTAJ_WKLEJ_PUBLISHABLE_KEY";
+const SUPABASE_URL = "https://yqebwqyrlpsfuqqwubpq.supabase.co/rest/v1/";
+const SUPABASE_KEY = "sb_publishable_U15J_eEiqSWd-pSIQ-1fWw_vgkvDls9";
 
 const db = window.supabase.createClient(
   SUPABASE_URL,
