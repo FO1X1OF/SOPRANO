@@ -237,25 +237,30 @@ function openAdmin() {
 }
 
 async function checkAdmin() {
-  const { data: { user } } = await db.auth.getUser();
+ const { data: { user }, error: userError } = await db.auth.getUser();
 
-  if (!user) {
-    document.getElementById("login-section").hidden = false;
-    document.getElementById("dashboard").hidden = true;
+if (userError || !user) {
+    alert("Nie jesteś zalogowany. Zaloguj się ponownie.");
     return;
-  }
-const { data, error } = await db
-  .from("SOPRANO ADM")
-  .select("identyfikator_użytkownika")
-  .eq("identyfikator_użytkownika", user.id)
-  .maybeSingle();
-   
-  if (error || !data) {
+}
+
+const { data: admin, error: adminError } = await db
+    .from("SOPRANO ADM")
+    .select("user_id")
+    .eq("user_id", user.id)
+    .maybeSingle();
+
+if (adminError) {
+    console.error("Błąd sprawdzania administratora:", adminError);
+    alert("Nie udało się sprawdzić uprawnień administratora: " + adminError.message);
+    return;
+}
+
+if (!admin) {
     await db.auth.signOut();
-    document.getElementById("admin-message").textContent =
-      "To konto nie ma uprawnień administratora.";
+    alert("To konto nie ma uprawnień administratora.");
     return;
-  }
+}
 
   document.getElementById("login-section").hidden = true;
   document.getElementById("dashboard").hidden = false;
