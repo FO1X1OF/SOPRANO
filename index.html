@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SOPRANO | Streetwear & Footwear</title>
+   <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  
+
+</head>
+<body>
+
+<header class="topbar">
+  <a class="logo" href="#">SOPRANO<span>.</span></a>
+  <nav>
+    <a href="#products">SKLEP</a>
+    <a href="#about">O NAS</a>
+    <a href="#contact">KONTAKT</a>
+  </nav>
+  <button class="cart-button" onclick="showCart()">
+    KOSZYK (<span id="cart-count">0</span>)
+  </button>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <p>NEW GENERATION STREETWEAR</p>
+    <h1>DEFINE<br>YOUR STYLE.</h1>
+    <a href="#products" class="hero-button">ODKRYJ KOLEKCJĘ</a>
+  </div>
+</section>
+
+<section class="products-section" id="products">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">SOPRANO COLLECTION</p>
+      <h2>NASZE PRODUKTY</h2>
+    </div>
+    <select id="category-filter" onchange="loadProducts()">
+      <option value="Wszystkie">Wszystkie produkty</option>
+      <option value="Ubrania">Ubrania</option>
+      <option value="Obuwie">Obuwie</option>
+    </select>
+  </div>
+
+  <div id="products-list" class="product-grid">
+    <p>Ładowanie produktów...</p>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <p class="eyebrow">OUR IDENTITY</p>
+  <h2>NOT JUST CLOTHES.<br>IT'S A STATEMENT.</h2>
+  <p>SOPRANO – styl, który wyraża Ciebie.</p>
+</section>
+
+<section class="contact" id="contact">
+  <h2>KONTAKT</h2>
+  <p>Masz pytania dotyczące zamówienia?</p>
+  <p>Napisz do nas: <span id="contact-email">uzupełnij e-mail sklepu</span></p>
+</section>
+
+<footer>
+  <a class="logo" href="#">SOPRANO<span>.</span></a>
+  <p>© 2026 SOPRANO. ALL RIGHTS RESERVED.</p>
+  <a href="#admin" onclick="openAdmin()">PANEL ADMINISTRATORA</a>
+</footer>
+
+<!-- Koszyk -->
+<div id="cart-modal" class="modal">
+  <div class="modal-content">
+    <button class="close" onclick="closeModal('cart-modal')">×</button>
+    <h2>TWÓJ KOSZYK</h2>
+    <div id="cart-items"></div>
+    <h3>Razem: <span id="cart-total">0,00 zł</span></h3>
+
+    <h3>Dane do zamówienia</h3>
+    <form id="checkout-form">
+      <input id="customer-name" placeholder="Imię i nazwisko" required>
+      <input id="customer-email" type="email" placeholder="E-mail" required>
+      <input id="customer-phone" placeholder="Numer telefonu" required>
+      <textarea id="customer-address" placeholder="Adres dostawy" required></textarea>
+      <p>Płatność: do uzgodnienia przy składaniu zamówienia.</p>
+      <button class="primary-button" type="submit">ZŁÓŻ ZAMÓWIENIE</button>
+    </form>
+  </div>
+</div>
+
+<!-- Panel administratora -->
+<div id="admin-modal" class="modal">
+  <div class="modal-content admin-content">
+    <button class="close" onclick="closeModal('admin-modal')">×</button>
+    <h2>PANEL SOPRANO</h2>
+
+    <div id="login-section">
+      <h3>Logowanie administratora</h3>
+      <form id="login-form">
+        <input id="admin-email" type="email" placeholder="E-mail" required>
+        <input id="admin-password" type="password" placeholder="Hasło" required>
+        <button class="primary-button">ZALOGUJ SIĘ</button>
+      </form>
+    </div>
+
+    <div id="dashboard" hidden>
+      <h3>DODAJ PRODUKT</h3>
+      <form id="product-form">
+        <input id="product-name" placeholder="Nazwa produktu" required>
+        <textarea id="product-description" placeholder="Opis produktu"></textarea>
+        <input id="product-price" type="number" min="0" step="0.01" placeholder="Cena w zł" required>
+
+        <select id="product-category">
+          <option value="Ubrania">Ubrania</option>
+          <option value="Obuwie">Obuwie</option>
+        </select>
+
+        <input id="product-sizes" placeholder="Rozmiary, np. S,M,L,XL">
+        <label>Zdjęcie produktu</label>
+        <input id="product-image" type="file" accept="image/*" required>
+
+        <button class="primary-button">DODAJ PRODUKT</button>
+      </form>
+
+      <h3>PRODUKTY W SKLEPIE</h3>
+      <div id="admin-products"></div>
+
+      <h3>ZAMÓWIENIA</h3>
+      <div id="admin-orders"></div>
+
+      <button class="secondary-button" onclick="logoutAdmin()">WYLOGUJ</button>
+    </div>
+
+    <p id="admin-message"></p>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
